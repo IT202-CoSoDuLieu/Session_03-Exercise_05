@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS Session02_Exercise05;
+USE Session02_Exercise05;
+
+DROP TABLE IF EXISTS CART_ITEM;
+
+CREATE TABLE IF NOT EXISTS CART_ITEM(
+	CartItemID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT,
+    ProductID INT,
+    Quantity INT NOT NULL CHECK(Quantity>0),
+    AddedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(UserID, ProductID)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+SELECT * FROM CART_ITEM;
+    
+INSERT INTO CART_ITEM (UserID, ProductID, Quantity) 
+VALUES (1, 10, 1)
+ON DUPLICATE KEY UPDATE Quantity = Quantity + 1;
+
+INSERT INTO CART_ITEM (UserID, ProductID, Quantity) VALUES 
+(1, 101, 2),
+(1, 105, 1),
+(2, 101, 5),
+(2, 202, 1), 
+(3, 305, 10);
+
+SELECT ProductID, Quantity, AddedDate 
+FROM CART_ITEM 
+WHERE UserID = 1;
+
+UPDATE CART_ITEM 
+SET Quantity = 5 
+WHERE UserID = 1 AND ProductID = 10;
+
+DELETE FROM CART_ITEM 
+WHERE UserID = 1 AND ProductID = 10;
